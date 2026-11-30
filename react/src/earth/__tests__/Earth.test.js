@@ -141,4 +141,65 @@ describe('Earth', () => {
         expect(store.getState().earth.rotation).toBe(-25)
         expect(store.getState().earth.tilt).toBe(0)
     })
+
+    describe('giro automático', () => {
+        beforeEach(() => jest.useFakeTimers())
+        afterEach(() => jest.useRealTimers())
+
+        const advance = (store, milliseconds) => {
+            act(() => { jest.advanceTimersByTime(milliseconds) })
+            return store.getState().earth.rotation
+        }
+
+        it('dá uma volta completa a cada dois minutos', async () => {
+            const { store } = renderEarth([])
+            await act(async () => { resolveLoading() })
+
+            expect(advance(store, 1000)).toBeCloseTo(-3, 1)
+            expect(advance(store, 1000)).toBeCloseTo(-6, 1)
+            expect(advance(store, 118000)).toBeCloseTo(-360, 0)
+        })
+
+        it('pausa ao passar o mouse e só retoma quando ele sai', async () => {
+            const { store } = renderEarth([])
+            await act(async () => { resolveLoading() })
+            const globe = screen.getByTestId('earth-globe')
+
+            fireEvent.mouseEnter(globe)
+            expect(advance(store, 2000)).toBe(0)
+
+            fireEvent.mouseLeave(globe)
+            expect(advance(store, 1000)).toBeCloseTo(-3, 1)
+        })
+
+        it('pausa ao clicar em espaço vazio e só retoma quando o mouse sai', async () => {
+            const { store } = renderEarth([])
+            await act(async () => { resolveLoading() })
+            const globe = screen.getByTestId('earth-globe')
+
+            fireEvent.mouseLeave(globe)
+            fireEvent.click(globe)
+            expect(advance(store, 2000)).toBe(0)
+
+            fireEvent.mouseLeave(globe)
+            expect(advance(store, 1000)).toBeCloseTo(-3, 1)
+        })
+
+        it('mantém a pausa com o modal aberto e espera o mouse sair após fechar', async () => {
+            const { store } = renderEarth([godzilla])
+            await act(async () => { resolveLoading() })
+            const globe = screen.getByTestId('earth-globe')
+
+            fireEvent.click(globe)
+            act(() => { store.dispatch({ type: 'EARTH_THREAT_SELECTED', payload: godzilla }) })
+            fireEvent.mouseLeave(globe)
+            expect(advance(store, 2000)).toBe(0)
+
+            act(() => { store.dispatch({ type: 'EARTH_THREAT_CLOSED' }) })
+            expect(advance(store, 2000)).toBe(0)
+
+            fireEvent.mouseLeave(globe)
+            expect(advance(store, 1000)).toBeCloseTo(-3, 1)
+        })
+    })
 })

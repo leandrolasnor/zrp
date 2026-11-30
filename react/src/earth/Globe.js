@@ -1,6 +1,10 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { CENTER, CONTINENTS, GRATICULE, RADIUS, VIEWBOX_SIZE, project, pathFromCoordinates } from './projection'
+
+// Uma volta completa (360°) a cada 2 minutos = 3° por segundo.
+const AUTO_ROTATION_INTERVAL = 100
+const AUTO_ROTATION_STEP = -3 * (AUTO_ROTATION_INTERVAL / 1000)
 
 const rankColors = {
   god: '#3b82f6',
@@ -9,8 +13,32 @@ const rankColors = {
   wolf: '#ef4444'
 }
 
-const Globe = ({ threats, rotation, tilt, hovered, onHover, onSelect, onRotate }) => {
+const Globe = ({ threats, rotation, tilt, hovered, paused, onHover, onSelect, onRotate }) => {
   const drag = useRef(null)
+  const rotationRef = useRef({ rotation, tilt })
+  const onRotateRef = useRef(onRotate)
+  const [blocked, setBlocked] = useState(false)
+
+  useEffect(() => {
+    rotationRef.current = { rotation, tilt }
+  }, [rotation, tilt])
+
+  useEffect(() => {
+    onRotateRef.current = onRotate
+  }, [onRotate])
+
+  useEffect(() => {
+    if (paused || blocked) return undefined
+
+    const timer = setInterval(() => {
+      const current = rotationRef.current
+      const nextRotation = current.rotation + AUTO_ROTATION_STEP
+      rotationRef.current = { rotation: nextRotation, tilt: current.tilt }
+      onRotateRef.current({ rotation: nextRotation, tilt: current.tilt })
+    }, AUTO_ROTATION_INTERVAL)
+
+    return () => clearInterval(timer)
+  }, [paused, blocked])
 
   const positionOf = event => {
     const touch = event.touches?.[0]
@@ -20,6 +48,7 @@ const Globe = ({ threats, rotation, tilt, hovered, onHover, onSelect, onRotate }
   const handleDragStart = event => {
     const position = positionOf(event)
     drag.current = { ...position, rotation, tilt }
+    setBlocked(true)
   }
 
   const handleDragMove = event => {
@@ -34,8 +63,21 @@ const Globe = ({ threats, rotation, tilt, hovered, onHover, onSelect, onRotate }
     })
   }
 
-  const handleDragEnd = () => {
+  const handleMouseUp = () => {
     drag.current = null
+    setBlocked(true)
+  }
+
+  // O giro só retorna depois que o ponteiro sai do globo; enquanto o modal
+  // está aberto, blocked permanece ativo mesmo se o overlay disparar mouseleave.
+  const handleMouseLeave = () => {
+    drag.current = null
+    if (!paused) setBlocked(false)
+  }
+
+  const handleTouchEnd = () => {
+    drag.current = null
+    setBlocked(false)
   }
 
   return (
@@ -45,13 +87,16 @@ const Globe = ({ threats, rotation, tilt, hovered, onHover, onSelect, onRotate }
       role="img"
       aria-label="Interactive globe"
       style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', cursor: 'grab' }}
+      onMouseEnter={() => setBlocked(true)}
       onMouseDown={handleDragStart}
       onMouseMove={handleDragMove}
-      onMouseUp={handleDragEnd}
-      onMouseLeave={handleDragEnd}
+      onMouseUp={handleMouseUp}
+      onClick={() => setBlocked(true)}
+      onMouseLeave={handleMouseLeave}
       onTouchStart={handleDragStart}
       onTouchMove={handleDragMove}
-      onTouchEnd={handleDragEnd}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchEnd}
     >
       <defs>
         <radialGradient id="earth-surface" cx="35%" cy="30%" r="75%">
@@ -122,6 +167,7 @@ Globe.propTypes = {
   rotation: PropTypes.number,
   tilt: PropTypes.number,
   hovered: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  paused: PropTypes.bool,
   onHover: PropTypes.func.isRequired,
   onSelect: PropTypes.func.isRequired,
   onRotate: PropTypes.func.isRequired

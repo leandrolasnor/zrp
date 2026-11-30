@@ -90,6 +90,7 @@ const Earth = () => {
           rotation={rotation}
           tilt={tilt}
           hovered={hovered}
+          paused={Boolean(selected)}
           onHover={handleHover}
           onSelect={threat => dispatch(select_threat(threat))}
           onRotate={position => dispatch(rotate_earth(position))}
