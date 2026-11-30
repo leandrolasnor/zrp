@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Documentação principal do IHEROS Battle Simulator: inicialização com `make up`, ferramentas, URLs dos serviços e regras de negócio (classes S/A/B/C contra níveis God/Dragon/Tiger/Wolf, prazos de batalha e formato do alerta socket.io). Também descreve o serviço `ua-dashboard`, que expõe o grafo de conhecimento em `.ua/knowledge-graph.json` na porta 5173 usando o token fixo de desenvolvimento `zrp`.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "visao-geral",
+        "regras-de-negocio",
+        "dashboard-ua"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Markdown com cabeçalhos de nível 3 a 6 e 21 seções; a seção 'Dashboard do Understand-Anything' registra o token fixo `zrp`, o uso de `network_mode: host` na porta 5173 e a montagem somente leitura do workspace, enquanto o alerta de exemplo usa `location.lat`/`location.lng`, `dangerLevel` e `monsterName`."
+    }
+  ],
+  "edges": []
+}

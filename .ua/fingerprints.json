@@ -1,16 +1,16 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "74d2898f34fc3b72f82f5864edae254b95030e08",
-  "generatedAt": "2026-11-30T03:31:51.031Z",
+  "gitCommitHash": "854c53314c95396273b69a53b299d6ec57ac5a5c",
+  "generatedAt": "2026-11-30T04:12:25.640Z",
   "files": {
     ".devcontainer/.env": {
       "filePath": ".devcontainer/.env",
-      "contentHash": "3eef7ff520d273202f0a50b9b6f8c71bc3a389aedb947bccb7e6a5b614a0dbdf",
+      "contentHash": "ab7f45906e8bcf1f34def4cb5a746880edbb170073b03dda09dc15a4c80ec9ed",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 30,
+      "totalLines": 31,
       "hasStructuralAnalysis": false
     },
     ".devcontainer/.p10k.zsh": {
@@ -25,12 +25,12 @@
     },
     ".devcontainer/Dockerfile": {
       "filePath": ".devcontainer/Dockerfile",
-      "contentHash": "2f75aef792bc502efc90f185d4a97cece8035a99f4ac9b63435894eaaefbfaca",
+      "contentHash": "1c6ce6c3d7ba6a581b8c464bfca8f1c8593c7e3f079949475a6dae3e772ade99",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 51,
+      "totalLines": 54,
       "hasStructuralAnalysis": false
     },
     ".devcontainer/boot": {
@@ -45,7 +45,7 @@
     },
     ".devcontainer/devcontainer.json": {
       "filePath": ".devcontainer/devcontainer.json",
-      "contentHash": "35d9fb3ab4ac38cb8c9db574e93cc5fcf725f385c0d32baa5adf768a885ae52b",
+      "contentHash": "842ff715b111638819f96c41067c4a897e863b849f67693e395c13a2d0d0c4f8",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -55,12 +55,12 @@
     },
     ".devcontainer/docker-compose.yaml": {
       "filePath": ".devcontainer/docker-compose.yaml",
-      "contentHash": "c617b7dde5c5cdfda56635c46d972f44e14fd0639ffca516ee5f0b1957622b40",
+      "contentHash": "ff15f18f21c60b6db720d5be3bfada98c5118459656ee717c9a3e5afb962f1cf",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 219,
+      "totalLines": 238,
       "hasStructuralAnalysis": false
     },
     ".devcontainer/rabbitmq/definitions.json": {
@@ -185,12 +185,12 @@
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "b98b8f84437468d78d914ee17daa9b3517d79302e4c68015f5a2e9a102b864db",
+      "contentHash": "86bf7e0b9fd0f2ef194c8dcb46a2c6c7a7cdafb395901a668c68440cdbe0be7c",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 57,
+      "totalLines": 72,
       "hasStructuralAnalysis": false
     },
     "Rakefile": {

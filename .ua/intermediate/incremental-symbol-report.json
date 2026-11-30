@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "ok": true,
+  "files": [
+    {
+      "filePath": ".devcontainer/.env",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeSymbolCount": 0,
+      "afterSymbolCount": 0,
+      "missing": [],
+      "replacements": []
+    },
+    {
+      "filePath": ".devcontainer/Dockerfile",
+      "beforeCount": 2,
+      "afterCount": 2,
+      "beforeSymbolCount": 0,
+      "afterSymbolCount": 0,
+      "missing": [],
+      "replacements": []
+    },
+    {
+      "filePath": ".devcontainer/devcontainer.json",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeSymbolCount": 0,
+      "afterSymbolCount": 0,
+      "missing": [],
+      "replacements": []
+    },
+    {
+      "filePath": ".devcontainer/docker-compose.yaml",
+      "beforeCount": 15,
+      "afterCount": 16,
+      "beforeSymbolCount": 0,
+      "afterSymbolCount": 0,
+      "missing": [],
+      "replacements": []
+    },
+    {
+      "filePath": "README.md",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeSymbolCount": 0,
+      "afterSymbolCount": 0,
+      "missing": [],
+      "replacements": []
+    }
+  ],
+  "unresolvedFiles": [],
+  "errors": [],
+  "baseCommit": "74d2898f34fc3b72f82f5864edae254b95030e08",
+  "headCommit": "854c53314c95396273b69a53b299d6ec57ac5a5c",
+  "graphHash": "6085b749ef3100171beeaaeed9653adc5464056e2a652bc9c48ee3e25b7bd1a7"
+}
