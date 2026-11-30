@@ -16,14 +16,14 @@ make up -C zrp
 ###### SERVICE WEB INTERFACE
 [`React`](http://localhost:5600) [`Rails`](http://localhost:3000/rails/info/routes) [`Swagger`](http://localhost:3000/api_docs) [`Resque`](http://localhost:3000/jobs) [`Doozle`](http://localhost:8888)
 
-[`PostgreSQL`](http://localhost:8080) [`MeiliSearch`](http://localhost:7700) [`Rabbitmq`](http://localhost:15672) [`UA Dashboard`](http://localhost:5173/?token=zrp-understand-dashboard)
+[`PostgreSQL`](http://localhost:8080) [`MeiliSearch`](http://localhost:7700) [`Rabbitmq`](http://localhost:15672) [`UA Dashboard`](http://localhost:5173/?token=zrp)
 
 ##### Dashboard do Understand-Anything
 
 O serviço `ua-dashboard` expõe o grafo de conhecimento do projeto (`.ua/knowledge-graph.json`) na porta padrão do UA, **5173**:
 
 ```
-http://localhost:5173/?token=zrp-understand-dashboard
+http://localhost:5173/?token=zrp
 ```
 
 - Sobe junto com `make up` (também pode ser iniciado isoladamente com `docker compose -f .devcontainer/docker-compose.yaml --project-name zrp_devcontainer up -d ua-dashboard`).
