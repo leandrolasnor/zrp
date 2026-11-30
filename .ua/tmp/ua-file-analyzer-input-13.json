@@ -1,0 +1,9 @@
+{
+  "projectRoot": "/home/ronsal/dev/zrp",
+  "batchFiles": [
+    {"path": "README.md", "language": "markdown", "sizeLines": 71, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    "README.md": []
+  }
+}

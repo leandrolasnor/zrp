@@ -1,0 +1,24 @@
+{
+  "baseCommit": "74d2898f34fc3b72f82f5864edae254b95030e08",
+  "headCommit": "d071d1e45318695bd56062d752000b4b32570dc9",
+  "action": "PARTIAL_UPDATE",
+  "filesToReanalyze": [
+    ".devcontainer/Dockerfile",
+    ".devcontainer/devcontainer.json",
+    ".devcontainer/docker-compose.yaml",
+    "README.md"
+  ],
+  "deletedFiles": [],
+  "cosmeticFiles": [],
+  "ignoredFiles": [],
+  "generatedArtifactFiles": [],
+  "importMapRefreshPaths": [
+    ".devcontainer/Dockerfile",
+    ".devcontainer/devcontainer.json",
+    ".devcontainer/docker-compose.yaml",
+    "README.md"
+  ],
+  "rerunArchitecture": false,
+  "rerunTour": false,
+  "reason": "4 file(s) have structural changes: 4 modified"
+}

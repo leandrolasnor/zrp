@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "baseCommit": "74d2898f34fc3b72f82f5864edae254b95030e08",
+  "headCommit": "d071d1e45318695bd56062d752000b4b32570dc9",
+  "files": [
+    {
+      "filePath": ".devcontainer/Dockerfile",
+      "nodes": [
+        {
+          "id": "service:.devcontainer/Dockerfile",
+          "type": "service",
+          "name": ".devcontainer/Dockerfile",
+          "filePath": ".devcontainer/Dockerfile",
+          "summary": "Define a imagem de desenvolvimento do monorepo a partir do Ruby 3.4.2 slim, com pacotes do sistema, jemalloc, zsh, Yarn e as gems do Rails instaladas.",
+          "tags": [
+            "infraestrutura",
+            "containerizacao",
+            "docker",
+            "ruby",
+            "ambiente-local"
+          ],
+          "complexity": "moderate",
+          "languageNotes": "Usa um único estágio nomeado (devcontainer) com BuildKit, instala plugins do zsh e resolve dependências JavaScript via corepack/yarn antes do bundle install."
+        },
+        {
+          "id": "service:.devcontainer/Dockerfile:devcontainer",
+          "type": "service",
+          "name": "devcontainer",
+          "filePath": ".devcontainer/Dockerfile",
+          "summary": "Estágio da imagem que prepara o ambiente Ruby com zsh configurado, bibliotecas nativas, dependências JavaScript e Bundler antes de copiar o código-fonte.",
+          "tags": [
+            "docker",
+            "stage",
+            "ruby",
+            "desenvolvimento",
+            "dependencias"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": [
+        {
+          "source": "service:.devcontainer/Dockerfile",
+          "target": "service:.devcontainer/Dockerfile:devcontainer",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "filePath": ".devcontainer/devcontainer.json",
+      "nodes": [
+        {
+          "id": "config:.devcontainer/devcontainer.json",
+          "type": "config",
+          "name": "devcontainer.json",
+          "filePath": ".devcontainer/devcontainer.json",
+          "summary": "Configura o Dev Container do VS Code para o projeto, baseado em docker-compose.yaml e no serviço api, com pasta de trabalho mapeada, portas encaminhadas, comandos postCreate/postStart e uma lista de extensões do editor.",
+          "tags": [
+            "configuration",
+            "devcontainer",
+            "vscode",
+            "docker-compose",
+            "orchestration"
+          ],
+          "complexity": "simple",
+          "languageNotes": "Arquivo em formato JSONC: o comentário na primeira linha é aceito pelo VS Code Dev Containers, embora não seja JSON estrito."
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": ".devcontainer/docker-compose.yaml",
+      "nodes": [
+        {
+          "id": "service:.devcontainer/docker-compose.yaml",
+          "type": "service",
+          "name": "docker-compose.yaml",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Orquestra o ambiente local com 14 serviços: Rails API, workers Resque e Sneakers, gRPC, React, par socket.io, PostgreSQL, Redis, RabbitMQ, Meilisearch e ferramentas de suporte.",
+          "tags": [
+            "infraestrutura",
+            "orquestracao",
+            "docker-compose",
+            "desenvolvimento",
+            "ambiente-local"
+          ],
+          "complexity": "complex",
+          "languageNotes": "Emprega a âncora YAML x-app (&app) para reutilizar imagem, build e variáveis de ambiente nos serviços da aplicação, além da âncora &app-env para configurações compartilhadas."
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:rabbitmq",
+          "type": "service",
+          "name": "rabbitmq",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Broker AMQP com painel de gerenciamento na porta 15672, configurações montadas como somente leitura e healthcheck por rabbitmq-diagnostics ping.",
+          "tags": [
+            "infraestrutura",
+            "mensageria",
+            "rabbitmq",
+            "healthcheck"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:redis",
+          "type": "service",
+          "name": "redis",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Cache e backend de filas do Resque, com senha vazia controlada por variável de ambiente e persistência no volume redis_data.",
+          "tags": [
+            "infraestrutura",
+            "cache",
+            "redis",
+            "filas"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:api",
+          "type": "service",
+          "name": "api",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Servidor Rails de desenvolvimento nas portas 3000 e 28080, iniciado com rails s e dependente de banco, Redis, RabbitMQ e Meilisearch.",
+          "tags": [
+            "rails",
+            "api",
+            "servidor",
+            "desenvolvimento"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:resque",
+          "type": "service",
+          "name": "resque",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Executa dois workers Resque nas filas critical, default e low_priority, consumindo a mesma imagem e variáveis da aplicação.",
+          "tags": [
+            "ruby",
+            "resque",
+            "workers",
+            "filas"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:scheduler",
+          "type": "service",
+          "name": "scheduler",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Inicia o agendador de tarefas do Resque (rake resque:scheduler) para disparar jobs periódicos do sistema.",
+          "tags": [
+            "ruby",
+            "resque",
+            "agendamento",
+            "jobs"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:gruf",
+          "type": "service",
+          "name": "gruf",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Expõe os controladores gRPC via gruf na porta 50051, com token de autenticação e dependência de banco e Redis.",
+          "tags": [
+            "ruby",
+            "grpc",
+            "gruf",
+            "api"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:sneakers",
+          "type": "service",
+          "name": "sneakers",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Worker Sneakers que consome mensagens do RabbitMQ, carrega sneakers/processor.rb e se comunica com o servidor gruf autenticado.",
+          "tags": [
+            "ruby",
+            "sneakers",
+            "mensageria",
+            "worker"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:react",
+          "type": "service",
+          "name": "react",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Frontend React servido na porta 5600 por corepack yarn start:react, com HOST 0.0.0.0 e dependência da API Rails.",
+          "tags": [
+            "frontend",
+            "react",
+            "desenvolvimento",
+            "servidor"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:socket.io.client",
+          "type": "service",
+          "name": "socket.io.client",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Cliente Node.js que executa socket.io/client/index.js, lendo eventos do AMQP e encaminhando-os ao servidor socket.io.",
+          "tags": [
+            "nodejs",
+            "socket-io",
+            "cliente",
+            "mensageria"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:socket.io.server",
+          "type": "service",
+          "name": "socket.io.server",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Servidor Node.js que executa socket.io/server/index.js, recebe eventos de insurgência e usa Redis para difundir as atualizações.",
+          "tags": [
+            "nodejs",
+            "socket-io",
+            "servidor",
+            "redis"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:db",
+          "type": "service",
+          "name": "db",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "PostgreSQL 15.14 com pg_stat_statements e 200 conexões, scripts de inicialização em db/initdb e dados persistidos em postgres_data.",
+          "tags": [
+            "database",
+            "postgresql",
+            "persistencia",
+            "infraestrutura"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:pgadmin",
+          "type": "service",
+          "name": "pgadmin",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Interface web pgAdmin na porta 8080 para administração do PostgreSQL, com credenciais e modo de servidor configurados por ambiente.",
+          "tags": [
+            "database",
+            "pgadmin",
+            "administracao",
+            "ferramenta"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:meilisearch",
+          "type": "service",
+          "name": "meilisearch",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Serviço de busca Meilisearch na porta 7700, com chave mestra, analytics desativado e métricas experimentais habilitadas.",
+          "tags": [
+            "busca",
+            "meilisearch",
+            "infraestrutura",
+            "indice"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "service:.devcontainer/docker-compose.yaml:dozzle",
+          "type": "service",
+          "name": "dozzle",
+          "filePath": ".devcontainer/docker-compose.yaml",
+          "summary": "Visualizador de logs dos containers na porta 8888, com acesso somente leitura ao docker.sock e filtro pelo projeto zrp_devcontainer.",
+          "tags": [
+            "monitoramento",
+            "logs",
+            "docker",
+            "ferramenta"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": [
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:rabbitmq",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:redis",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:api",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:resque",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:scheduler",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:gruf",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:sneakers",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:react",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:socket.io.client",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:socket.io.server",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:db",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:pgadmin",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:meilisearch",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml",
+          "target": "service:.devcontainer/docker-compose.yaml:dozzle",
+          "type": "deploys",
+          "direction": "forward",
+          "weight": 0.7
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:api",
+          "target": "service:.devcontainer/docker-compose.yaml:db",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:api",
+          "target": "service:.devcontainer/docker-compose.yaml:redis",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:api",
+          "target": "service:.devcontainer/docker-compose.yaml:rabbitmq",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:api",
+          "target": "service:.devcontainer/docker-compose.yaml:meilisearch",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:resque",
+          "target": "service:.devcontainer/docker-compose.yaml:db",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:resque",
+          "target": "service:.devcontainer/docker-compose.yaml:redis",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:resque",
+          "target": "service:.devcontainer/docker-compose.yaml:rabbitmq",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:scheduler",
+          "target": "service:.devcontainer/docker-compose.yaml:db",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:scheduler",
+          "target": "service:.devcontainer/docker-compose.yaml:redis",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:gruf",
+          "target": "service:.devcontainer/docker-compose.yaml:db",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:gruf",
+          "target": "service:.devcontainer/docker-compose.yaml:redis",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:sneakers",
+          "target": "service:.devcontainer/docker-compose.yaml:db",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:sneakers",
+          "target": "service:.devcontainer/docker-compose.yaml:redis",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:sneakers",
+          "target": "service:.devcontainer/docker-compose.yaml:rabbitmq",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:sneakers",
+          "target": "service:.devcontainer/docker-compose.yaml:gruf",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        },
+        {
+          "source": "service:.devcontainer/docker-compose.yaml:react",
+          "target": "service:.devcontainer/docker-compose.yaml:api",
+          "type": "depends_on",
+          "direction": "forward",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "filePath": "README.md",
+      "nodes": [
+        {
+          "id": "document:README.md",
+          "type": "document",
+          "name": "README.md",
+          "filePath": "README.md",
+          "summary": "Apresenta o IHEROS Battle Simulator com instrução de inicialização via make up, lista de ferramentas e URLs dos serviços, além das regras de negócio: hierarquias S/A/B/C e God/Dragon/Tiger/Wolf, prazos de batalha e o formato do alerta socket.io.",
+          "tags": [
+            "documentation",
+            "entry-point",
+            "visao-geral",
+            "regras-de-negocio",
+            "setup"
+          ],
+          "complexity": "simple",
+          "languageNotes": "Markdown com cabeçalhos de nível 3 a 6; o payload de exemplo do alerta usa location.lat/lng, dangerLevel e monsterName."
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

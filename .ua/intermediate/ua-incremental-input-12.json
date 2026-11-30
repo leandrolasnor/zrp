@@ -1,0 +1,35 @@
+{
+  "batchIndex": 12,
+  "files": [
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "language": "json",
+      "sizeLines": 45,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    ".devcontainer/devcontainer.json": []
+  },
+  "neighborMap": {},
+  "previousSymbols": {
+    ".devcontainer/devcontainer.json": [
+      {
+        "id": "config:.devcontainer/devcontainer.json",
+        "type": "config",
+        "name": "devcontainer.json",
+        "filePath": ".devcontainer/devcontainer.json",
+        "summary": "Configura o Dev Container do VS Code para o projeto, baseado em docker-compose.yaml e no serviço api, com pasta de trabalho mapeada, portas encaminhadas, comandos postCreate/postStart e uma lista de extensões do editor.",
+        "tags": [
+          "configuration",
+          "devcontainer",
+          "vscode",
+          "docker-compose",
+          "orchestration"
+        ],
+        "complexity": "simple",
+        "languageNotes": "Arquivo em formato JSONC: o comentário na primeira linha é aceito pelo VS Code Dev Containers, embora não seja JSON estrito."
+      }
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": ".devcontainer/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 53,
+      "nonEmptyLines": 52,
+      "services": [
+        {
+          "name": "devcontainer",
+          "image": "ruby:$RUBY_VERSION-slim",
+          "ports": [],
+          "startLine": 4,
+          "endLine": 54
+        }
+      ],
+      "steps": [
+        {
+          "name": "ARG RUBY_VERSION=3.4.2",
+          "startLine": 1,
+          "endLine": 1
+        },
+        {
+          "name": "ARG DOCKER_BUILDKIT=1",
+          "startLine": 2,
+          "endLine": 2
+        },
+        {
+          "name": "FROM ruby:$RUBY_VERSION-slim AS devcontainer",
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "WORKDIR /workspaces/zrp",
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "ENV RAILS_ENV=development \\",
+          "startLine": 6,
+          "endLine": 6
+        },
+        {
+          "name": "ENV PATH=/workspaces/zrp/bin:$PATH",
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "ENV PATH=$GEM_HOME/bin:$PATH",
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "name": "RUN apt-get update -qq && \\",
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "RUN apt-get install --no-install-recommends -y \\",
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "ENV LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+          "startLine": 31,
+          "endLine": 31
+        },
+        {
+          "name": "RUN npm install -g @opencode/cli && corepack enable",
+          "startLine": 32,
+          "endLine": 32
+        },
+        {
+          "name": "ARG UA_VIEWER_VERSION=2.9.8",
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "RUN npm install -g \"https://github.com/Egonex-AI/Understand-Anyt",
+          "startLine": 35,
+          "endLine": 35
+        },
+        {
+          "name": "RUN sh -c \"$(wget -O- https://raw.githubusercontent.com/ohmyzsh/",
+          "startLine": 36,
+          "endLine": 36
+        },
+        {
+          "name": "RUN usermod --shell /bin/zsh root",
+          "startLine": 37,
+          "endLine": 37
+        },
+        {
+          "name": "RUN git clone https://github.com/zsh-users/zsh-autosuggestions $",
+          "startLine": 38,
+          "endLine": 38
+        },
+        {
+          "name": "RUN git clone https://github.com/zsh-users/zsh-syntax-highlighti",
+          "startLine": 39,
+          "endLine": 39
+        },
+        {
+          "name": "RUN git clone --depth=1 https://github.com/romkatv/powerlevel10k",
+          "startLine": 40,
+          "endLine": 40
+        },
+        {
+          "name": "RUN sed -i 's/plugins=(git)/plugins=(git zsh-autosuggestions zsh",
+          "startLine": 41,
+          "endLine": 41
+        },
+        {
+          "name": "RUN sed -i 's/ZSH_THEME=\\\"robbyrussell\\\"/ZSH_THEME=powerlevel10k",
+          "startLine": 42,
+          "endLine": 42
+        },
+        {
+          "name": "RUN sed -i -e '$aPOWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true'",
+          "startLine": 43,
+          "endLine": 43
+        },
+        {
+          "name": "RUN sed -i -e '$a[[ ! -f .devcontainer/.p10k.zsh ]] || source .d",
+          "startLine": 44,
+          "endLine": 44
+        },
+        {
+          "name": "COPY package.json yarn.lock ./",
+          "startLine": 45,
+          "endLine": 45
+        },
+        {
+          "name": "COPY react/package.json ./react/",
+          "startLine": 46,
+          "endLine": 46
+        },
+        {
+          "name": "RUN corepack prepare yarn@stable --activate",
+          "startLine": 47,
+          "endLine": 47
+        },
+        {
+          "name": "RUN corepack yarn install --no-immutable",
+          "startLine": 48,
+          "endLine": 48
+        },
+        {
+          "name": "COPY Gemfile Gemfile.lock ./",
+          "startLine": 49,
+          "endLine": 49
+        },
+        {
+          "name": "RUN bundle install",
+          "startLine": 50,
+          "endLine": 50
+        },
+        {
+          "name": "COPY . .",
+          "startLine": 51,
+          "endLine": 51
+        },
+        {
+          "name": "RUN bundle check || bundle install",
+          "startLine": 52,
+          "endLine": 52
+        },
+        {
+          "name": "RUN corepack yarn install --no-immutable",
+          "startLine": 53,
+          "endLine": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 1,
+        "stepCount": 31
+      }
+    },
+    {
+      "path": ".devcontainer/docker-compose.yaml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 237,
+      "nonEmptyLines": 221,
+      "sections": [
+        {
+          "heading": "x-app",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 28
+        },
+        {
+          "heading": "volumes",
+          "level": 1,
+          "line": 235
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    }
+  ]
+}

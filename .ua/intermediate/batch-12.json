@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    {
+      "id": "config:.devcontainer/devcontainer.json",
+      "type": "config",
+      "name": "devcontainer.json",
+      "filePath": ".devcontainer/devcontainer.json",
+      "summary": "Configura o Dev Container do VS Code do projeto ZRP, baseado em docker-compose.yaml e no serviço api, com pasta de trabalho mapeada, encaminhamento das portas 3000, 28080, 50051, 5600 e 8888 e execução automática dos scripts .devcontainer/boot e .devcontainer/start. Também declara a lista runServices com 12 serviços (banco, busca, filas, React, socket.io, entre outros) e instala extensões do editor para Ruby, Git, Docker e produtividade.",
+      "tags": [
+        "configuration",
+        "devcontainer",
+        "vscode",
+        "docker-compose",
+        "orchestration"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Arquivo em formato JSONC: o comentário na primeira linha é aceito pelo VS Code Dev Containers, embora não seja JSON estrito."
+    }
+  ],
+  "edges": []
+}

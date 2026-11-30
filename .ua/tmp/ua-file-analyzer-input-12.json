@@ -1,0 +1,9 @@
+{
+  "projectRoot": "/home/ronsal/dev/zrp",
+  "batchFiles": [
+    {"path": ".devcontainer/devcontainer.json", "language": "json", "sizeLines": 45, "fileCategory": "config"}
+  ],
+  "batchImportData": {
+    ".devcontainer/devcontainer.json": []
+  }
+}

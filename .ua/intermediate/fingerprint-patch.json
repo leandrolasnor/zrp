@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "baseCommit": "74d2898f34fc3b72f82f5864edae254b95030e08",
+  "headCommit": "d071d1e45318695bd56062d752000b4b32570dc9",
+  "generatedAt": "2026-11-30T04:05:41.466Z",
+  "files": {
+    ".devcontainer/Dockerfile": {
+      "filePath": ".devcontainer/Dockerfile",
+      "contentHash": "1c6ce6c3d7ba6a581b8c464bfca8f1c8593c7e3f079949475a6dae3e772ade99",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": false
+    },
+    ".devcontainer/devcontainer.json": {
+      "filePath": ".devcontainer/devcontainer.json",
+      "contentHash": "842ff715b111638819f96c41067c4a897e863b849f67693e395c13a2d0d0c4f8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": false
+    },
+    ".devcontainer/docker-compose.yaml": {
+      "filePath": ".devcontainer/docker-compose.yaml",
+      "contentHash": "ca30c512f8be02a31479c70e569a6c654a3a195a1b6bccde51766fc6abd6d85e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 238,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "9e17434fecb1935c0f7dc759ae626623fa0ad6425e5b898d6f31619b1a61e8fc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 72,
+      "hasStructuralAnalysis": false
+    }
+  },
+  "deletedFiles": []
+}

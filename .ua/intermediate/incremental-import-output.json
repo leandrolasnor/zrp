@@ -1,0 +1,15 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 4,
+    "filesWithImports": 0,
+    "totalEdges": 0
+  },
+  "failures": [],
+  "importMap": {
+    ".devcontainer/Dockerfile": [],
+    ".devcontainer/devcontainer.json": [],
+    ".devcontainer/docker-compose.yaml": [],
+    "README.md": []
+  }
+}

@@ -221,7 +221,7 @@ services:
     working_dir: /workspaces/zrp
     command: understand-anything-viewer /workspaces/zrp --port 5173 --no-open
     environment:
-      UNDERSTAND_ACCESS_TOKEN: ${UNDERSTAND_ACCESS_TOKEN:-zrp-understand-dashboard}
+      UNDERSTAND_ACCESS_TOKEN: ${UNDERSTAND_ACCESS_TOKEN:-zrp}
       # O container roda como root, mas o workspace montado pertence ao usuário do host.
       GIT_CONFIG_COUNT: 1
       GIT_CONFIG_KEY_0: safe.directory
