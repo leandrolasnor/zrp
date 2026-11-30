@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Apresenta o IHEROS Battle Simulator com instruções de inicialização via make up, ferramentas e URLs dos serviços, incluindo a nova seção do dashboard do Understand-Anything (porta 5173, token de desenvolvimento e montagem do workspace). Também descreve as regras de negócio: hierarquias S/A/B/C e God/Dragon/Tiger/Wolf, prazos de batalha, uso de ranks por proximidade e o formato do alerta socket.io.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "setup",
+        "regras-de-negocio",
+        "ua-dashboard"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Markdown com 21 seções de níveis 3 a 6, blocos de comandos e lista de URLs; a seção do dashboard detalha o serviço ua-dashboard e o Dockerfile da imagem, enquanto o payload de exemplo do alerta usa location.lat/lng, dangerLevel e monsterName."
+    }
+  ],
+  "edges": []
+}
