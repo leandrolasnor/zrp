@@ -30,6 +30,9 @@ RUN apt-get install --no-install-recommends -y \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 ENV LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2
 RUN npm install -g @opencode/cli && corepack enable
+# Viewer read-only do Understand-Anything: serve .ua/knowledge-graph.json na porta 5173.
+ARG UA_VIEWER_VERSION=2.9.8
+RUN npm install -g "https://github.com/Egonex-AI/Understand-Anything/releases/download/v${UA_VIEWER_VERSION}/understand-anything-viewer.tgz"
 RUN sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 RUN usermod --shell /bin/zsh root
 RUN git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
