@@ -707,6 +707,12 @@
       "batchIndex": 12,
       "files": [
         {
+          "path": ".devcontainer/.env",
+          "language": "config",
+          "sizeLines": 30,
+          "fileCategory": "config"
+        },
+        {
           "path": ".devcontainer/devcontainer.json",
           "language": "json",
           "sizeLines": 45,
@@ -714,6 +720,7 @@
         }
       ],
       "batchImportData": {
+        ".devcontainer/.env": [],
         ".devcontainer/devcontainer.json": []
       },
       "neighborMap": {}

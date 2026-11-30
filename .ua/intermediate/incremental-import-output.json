@@ -1,12 +1,13 @@
 {
   "scriptCompleted": true,
   "stats": {
-    "filesScanned": 4,
+    "filesScanned": 5,
     "filesWithImports": 0,
     "totalEdges": 0
   },
   "failures": [],
   "importMap": {
+    ".devcontainer/.env": [],
     ".devcontainer/Dockerfile": [],
     ".devcontainer/devcontainer.json": [],
     ".devcontainer/docker-compose.yaml": [],

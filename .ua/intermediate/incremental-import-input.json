@@ -4,7 +4,7 @@
     {
       "path": ".devcontainer/.env",
       "language": "config",
-      "sizeLines": 29,
+      "sizeLines": 30,
       "fileCategory": "config"
     },
     {
@@ -2277,6 +2277,7 @@
     }
   ],
   "analysisPaths": [
+    ".devcontainer/.env",
     ".devcontainer/Dockerfile",
     ".devcontainer/devcontainer.json",
     ".devcontainer/docker-compose.yaml",

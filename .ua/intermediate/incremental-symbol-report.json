@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "ok": false,
-  "files": [],
-  "unresolvedFiles": [],
-  "errors": [
-    "git diff failed: 1"
-  ]
-}

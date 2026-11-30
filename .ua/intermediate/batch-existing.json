@@ -2776,22 +2776,6 @@
       "complexity": "simple"
     },
     {
-      "id": "config:.devcontainer/.env",
-      "type": "config",
-      "name": ".env",
-      "filePath": ".devcontainer/.env",
-      "summary": "Define as variáveis de ambiente carregadas pelo Docker Compose no devcontainer, cobrindo Rails, PostgreSQL/pgAdmin, Meilisearch, RabbitMQ, Redis e Socket.IO. Também parametriza o Resque, o servidor gRPC (gruf) e os limiares de insurreição e pontuação usados na simulação de batalhas.",
-      "tags": [
-        "configuration",
-        "devcontainer",
-        "ambiente",
-        "variaveis-ambiente",
-        "docker-compose"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Formato dotenv (KEY=VALUE): cada uma das 29 linhas é uma variável lida pelo Docker Compose; por convenção, variáveis de ambiente não são emitidas como subnós."
-    },
-    {
       "id": "file:.devcontainer/.p10k.zsh",
       "type": "file",
       "name": ".p10k.zsh",

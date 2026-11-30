@@ -1,11 +1,11 @@
 {
   "scriptCompleted": true,
-  "contentDigest": "76caa3e4d2c93774a97ff35c4a62b307b82cbc7cb5f361f4c685aa974247aaba",
+  "contentDigest": "6e2e64ea86c745ae559953bcb046e35430c3f11f6a63fe6c2d71de13dbc37c55",
   "files": [
     {
       "path": ".devcontainer/.env",
       "language": "config",
-      "sizeLines": 29,
+      "sizeLines": 30,
       "fileCategory": "config"
     },
     {
