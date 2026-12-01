@@ -22,14 +22,17 @@ ENV PATH=$GEM_HOME/bin:$PATH
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y curl ca-certificates && \
     curl -fsSL https://deb.nodesource.com/setup_22.x -o /tmp/nodesource_setup.sh && \
-    bash /tmp/nodesource_setup.sh && rm -rf /tmp/nodesource_setup.sh
-RUN apt-get install --no-install-recommends -y \
-    build-essential libjemalloc2 git wget \
-    cmake pkg-config libpq-dev openssh-client nodejs \
-    shared-mime-info zsh libyaml-dev tmux lsb-release && \
+    bash /tmp/nodesource_setup.sh && rm -rf /tmp/nodesource_setup.sh && \
+    apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+        build-essential libjemalloc2 git wget \
+        cmake pkg-config libpq-dev openssh-client nodejs \
+        shared-mime-info zsh libyaml-dev tmux lsb-release && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 ENV LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2
-RUN npm install -g @opencode/cli && corepack enable
+RUN command -v node && node -v && command -v npm && npm -v && command -v corepack
+RUN npm install -g @opencode/cli
+RUN corepack enable
 RUN sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 RUN usermod --shell /bin/zsh root
 RUN git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
