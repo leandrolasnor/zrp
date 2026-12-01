@@ -9,7 +9,7 @@
     "db", "meilisearch",
     "pgadmin", "redis", "rabbitmq",
     "resque", "scheduler", "gruf", "sneakers", "react",
-    "socket.io.server", "socket.io.client", "dozzle", "ua-dashboard"
+    "socket.io.server", "socket.io.client", "dozzle"
   ],
   "forwardPorts": [3000, 28080, 50051, 5600, 8888],
   "postCreateCommand": ".devcontainer/boot",

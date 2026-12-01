@@ -1,7 +1,0 @@
-[
-  ".devcontainer/.env",
-  ".devcontainer/Dockerfile",
-  ".devcontainer/devcontainer.json",
-  ".devcontainer/docker-compose.yaml",
-  "README.md"
-]

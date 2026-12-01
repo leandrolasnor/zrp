@@ -213,25 +213,6 @@ services:
     - 8888:8080
     restart: unless-stopped
 
-  # Dashboard do Understand-Anything: serve o grafo de conhecimento em .ua/
-  # Usa rede do host porque o viewer escuta apenas em 127.0.0.1:5173.
-  ua-dashboard:
-    <<: *app
-    container_name: zrp.ua-dashboard
-    working_dir: /workspaces/zrp
-    command: understand-anything-viewer /workspaces/zrp --port 5173 --no-open
-    environment:
-      UNDERSTAND_ACCESS_TOKEN: ${UNDERSTAND_ACCESS_TOKEN:-zrp}
-      # O container roda como root, mas o workspace montado pertence ao usuário do host.
-      GIT_CONFIG_COUNT: 1
-      GIT_CONFIG_KEY_0: safe.directory
-      GIT_CONFIG_VALUE_0: /workspaces/zrp
-      GIT_OPTIONAL_LOCKS: 0
-    network_mode: host
-    volumes:
-    - ..:/workspaces/zrp:ro
-    restart: unless-stopped
-
 volumes:
   postgres_data:
   redis_data:
