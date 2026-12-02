@@ -15,9 +15,6 @@ up: cli ## Sobe o devcontainer e todos os serviços
 	$(DEVCONTAINER_CLI) up --workspace-folder $(CURDIR)
 	$(COMPOSE) up -d
 
-exec: up ## Abre um shell no container da api
-	$(COMPOSE) exec api zsh
-
 test: test-api test-socket-client test-socket-server test-react ## Roda todos os testes
 
 test-api: up ## Roda os testes da API (RSpec)
